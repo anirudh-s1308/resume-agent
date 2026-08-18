@@ -9,3 +9,11 @@ wheels/
 # Virtual environments
 .venv
 .env
+
+# Database & generated reports
+screening_history.db
+output/*.csv
+.env
+__pycache__/
+.pytest_cache/
+.coverage
