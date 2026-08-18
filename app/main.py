@@ -44,16 +44,43 @@ async def screen_resumes(
     job_role = job_description.filename.replace("_", " ").rsplit(".", 1)[0]
 
     # 2. Async Parallel Candidate Screening
+    # 2. Async Parallel Candidate Screening with Throttling & Error Handling
+    sem = asyncio.Semaphore(5)  # Max 5 concurrent Gemini calls
+
     async def process_file(file: UploadFile):
-        content = await file.read()
-        text = parse_document_content(content, file.filename)
-        return await screener_service.evaluate_candidate(jd_text, text, file.filename)
+        async with sem:
+            try:
+                content = await file.read()
+                text = parse_document_content(content, file.filename)
+                if not text.strip():
+                    raise ValueError("File contains no readable text.")
+                return await screener_service.evaluate_candidate(jd_text, text, file.filename)
+            except Exception as e:
+                # Return a graceful fallback instead of crashing asyncio.gather
+                return CandidateEvaluation(
+                    candidate_name="Parse Error",
+                    file_name=file.filename,
+                    overall_score=0,
+                    rubric={
+                        "skills_score": 0,
+                        "experience_score": 0,
+                        "impact_score": 0,
+                        "education_score": 0
+                    },
+                    recommendation="Reject",
+                    direct_evidence_strengths=[],
+                    critical_gaps=[f"Processing error: {str(e)}"],
+                    targeted_interview_questions=[],
+                    concise_reasoning=f"Automatic rejection: Failed to parse or score document ({str(e)})."
+                )
 
     evaluations = await asyncio.gather(*(process_file(f) for f in resumes))
     ranked_evaluations = sorted(evaluations, key=lambda x: x.overall_score, reverse=True)
 
-    # 3. Dual Storage: Write CSV and Persist to SQLite
-    batch_record, csv_path = persist_screening_run(db, job_role, ranked_evaluations)
+    # 3. Dual Storage: Write CSV and Persist to SQLite (in threadpool to avoid blocking loop)
+    batch_record, csv_path = await asyncio.to_thread(
+        persist_screening_run, db, job_role, ranked_evaluations
+    )
 
     return BatchScreeningResponse(
         batch_id=batch_record.id,
