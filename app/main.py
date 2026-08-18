@@ -4,6 +4,7 @@ from typing import List
 from fastapi import FastAPI, UploadFile, File, Depends, HTTPException
 from fastapi.responses import FileResponse
 from sqlmodel import Session, select
+from app.models.schema import CandidateEvaluation, EvaluationRubricBreakdown
 
 from app.database import init_db, get_session, ScreeningBatch, CandidateRecord
 from app.services.parser import parse_document_content
@@ -61,19 +62,18 @@ async def screen_resumes(
                     candidate_name="Parse Error",
                     file_name=file.filename,
                     overall_score=0,
-                    rubric={
-                        "skills_score": 0,
-                        "experience_score": 0,
-                        "impact_score": 0,
-                        "education_score": 0
-                    },
+                    rubric=EvaluationRubricBreakdown(
+                        skills_score=0,
+                        experience_score=0,
+                        impact_score=0,
+                        education_score=0
+                    ),
                     recommendation="Reject",
                     direct_evidence_strengths=[],
                     critical_gaps=[f"Processing error: {str(e)}"],
                     targeted_interview_questions=[],
                     concise_reasoning=f"Automatic rejection: Failed to parse or score document ({str(e)})."
                 )
-
     evaluations = await asyncio.gather(*(process_file(f) for f in resumes))
     ranked_evaluations = sorted(evaluations, key=lambda x: x.overall_score, reverse=True)
 
