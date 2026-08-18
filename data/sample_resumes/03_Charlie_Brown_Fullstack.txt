@@ -1,0 +1,13 @@
+Charlie Brown
+Email: cbrown@tech.com | Location: Chicago, IL
+Summary: Fullstack Engineer with 4 years of experience across React and Python APIs.
+
+Work Experience:
+- Fullstack Developer at FinApp (2020 - Present):
+  * Built customer-facing React portals and Node.js microservices.
+  * Maintained auxiliary FastAPI services communicating with PostgreSQL databases.
+  * Containerized services with Docker and setup GitHub Actions CI/CD pipelines.
+
+Education & Skills:
+- BS in Information Technology (2020)
+- JavaScript, React, Node.js, Python, FastAPI, PostgreSQL, Docker

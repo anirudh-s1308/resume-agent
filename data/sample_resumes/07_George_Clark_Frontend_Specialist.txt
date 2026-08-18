@@ -1,0 +1,12 @@
+George Clark
+Email: gclark@designui.io | Location: New York, NY
+Summary: Senior Frontend Engineer with 5+ years building modern web UIs.
+
+Work Experience:
+- Lead Frontend Engineer at UIWorks (2019 - Present):
+  * Built high-performance web applications using React, Next.js, and TypeScript.
+  * Integrated Tailwind CSS design system across web properties.
+
+Education & Skills:
+- BA in Graphic Design (2019)
+- TypeScript, JavaScript, React, Next.js, Tailwind CSS, Redux, Figma

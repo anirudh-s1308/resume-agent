@@ -1,0 +1,13 @@
+Ian Malcolm
+Email: dr.ian@systems.edu | Location: San Francisco, CA
+Summary: Distributed Systems Architect with 8+ years building high-scale backends.
+
+Work Experience:
+- Principal Engineer at OmniSystems (2016 - Present):
+  * Architected fault-tolerant distributed backends using Python, Rust, and Apache Kafka.
+  * Managed large-scale Kubernetes deployments across AWS and GCP.
+  * Handled multi-terabyte PostgreSQL and DynamoDB clusters.
+
+Education & Skills:
+- PhD in Computer Science, MIT (2016)
+- Python, Rust, Kafka, Distributed Systems, Kubernetes, AWS, GCP, PostgreSQL

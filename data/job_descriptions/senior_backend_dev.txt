@@ -1,0 +1,7 @@
+Role: Senior Backend Engineer (Python / Distributed Systems)
+Key Requirements:
+- 5+ years building backend microservices with Python (FastAPI/Django).
+- Experience with Kafka/RabbitMQ and high-throughput distributed data pipelines.
+- Deep expertise in PostgreSQL optimization, indexing, and schema design.
+- Hands-on deployment with Docker, Kubernetes, and AWS (ECS/EKS).
+- BS/MS in Computer Science or equivalent technical field.

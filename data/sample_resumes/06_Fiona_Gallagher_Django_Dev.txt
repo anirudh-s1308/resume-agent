@@ -1,0 +1,13 @@
+Fiona Gallagher
+Email: fiona.g@devs.org | Location: Denver, CO
+Summary: Backend Engineer with 5 years developing Python Django web applications.
+
+Work Experience:
+- Senior Python Developer at E-Shop Global (2019 - Present):
+  * Designed complex relational schema structures and tuned PostgreSQL query indexing.
+  * Integrated Redis distributed caching, improving page load speeds by 40%.
+  * Deployed services via Docker to AWS EC2 instances.
+
+Education & Skills:
+- BS in Software Engineering (2019)
+- Python, Django, PostgreSQL, Redis, Celery, Docker, AWS EC2

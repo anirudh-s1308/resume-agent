@@ -1,0 +1,15 @@
+Alice Smith
+Email: alice.smith@email.com | Location: Remote
+Summary: Senior Backend Engineer with 6+ years specializing in Python microservices and distributed event streams.
+
+Work Experience:
+- Staff Engineer at CloudScale (2021 - Present):
+  * Architected Kafka event streaming pipelines processing 40,000 req/s with sub-50ms latency.
+  * Migrated monolithic services to FastAPI microservices deployed on AWS EKS with Kubernetes and Docker.
+  * Optimized PostgreSQL query execution plans, reducing database latency by 35%.
+- Backend Developer at DataCore (2018 - 2021):
+  * Built high-throughput REST APIs using Django and PostgreSQL with Redis caching layers.
+
+Education & Skills:
+- BS in Computer Science, State University (2018)
+- Python, FastAPI, Django, Kafka, Redis, PostgreSQL, Docker, Kubernetes, AWS EKS

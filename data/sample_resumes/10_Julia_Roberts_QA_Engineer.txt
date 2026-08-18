@@ -1,0 +1,12 @@
+Julia Roberts
+Email: jroberts@quality.org | Location: Raleigh, NC
+Summary: QA Automation Engineer with 4 years building automated test frameworks.
+
+Work Experience:
+- QA Automation Lead at TestPro (2020 - Present):
+  * Developed automated API and UI testing frameworks in Python using PyTest and Selenium.
+  * Maintained CI/CD automated test verification pipelines in GitLab.
+
+Education & Skills:
+- BS in Information Systems (2020)
+- Python, PyTest, Selenium, CI/CD, Postman, Docker, Git

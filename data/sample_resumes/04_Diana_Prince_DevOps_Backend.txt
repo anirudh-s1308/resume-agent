@@ -1,0 +1,13 @@
+Diana Prince
+Email: diana.p@cloudops.io | Location: Seattle, WA
+Summary: Backend & Cloud Infrastructure Engineer with 5 years building resilient microservices.
+
+Work Experience:
+- Senior Cloud Engineer at StreamLine (2019 - Present):
+  * Built distributed APIs using FastAPI and Go for telemetry ingestion.
+  * Managed production Kubernetes clusters (EKS) across multi-region AWS infrastructure.
+  * Implemented Kafka topics and managed automated PostgreSQL database failover replication.
+
+Education & Skills:
+- MS in Computer Science, Tech University (2019)
+- Python, FastAPI, Go, Kubernetes, AWS, Kafka, PostgreSQL, Terraform, Docker

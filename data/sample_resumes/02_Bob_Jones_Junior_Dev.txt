@@ -1,0 +1,12 @@
+Bob Jones
+Email: bobby.j@email.com | Location: Austin, TX
+Summary: Junior Web Developer with 1 year of programming experience.
+
+Work Experience:
+- Junior Developer at WebStudio (2023 - Present):
+  * Created basic landing pages and internal dashboards using Flask and SQLite.
+  * Wrote basic HTML/CSS and JavaScript client components.
+
+Education & Skills:
+- Self-taught / 12-week Fullstack Web Bootcamp (2023)
+- Python, Flask, HTML, CSS, JavaScript, SQLite, Git

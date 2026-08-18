@@ -1,0 +1,12 @@
+Hannah Abbott
+Email: habbott@codelab.co | Location: Atlanta, GA
+Summary: Backend Developer with 2.5 years of API development experience.
+
+Work Experience:
+- Backend Engineer at CodeLab (2022 - Present):
+  * Developed internal CRUD microservices using FastAPI and SQLAlchemy.
+  * Implemented Docker containers for local developer setups.
+
+Education & Skills:
+- BS in Computer Science (2022)
+- Python, FastAPI, PostgreSQL, SQLAlchemy, Docker, Git

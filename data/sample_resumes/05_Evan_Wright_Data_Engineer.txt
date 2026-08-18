@@ -1,0 +1,12 @@
+Evan Wright
+Email: ewright@datascience.net | Location: Boston, MA
+Summary: Data Engineer with 3 years building ETL and batch data pipelines.
+
+Work Experience:
+- Data Engineer at DataMetrics (2021 - Present):
+  * Engineered data ingestion pipelines using Python, PySpark, and Snowflake.
+  * Built lightweight FastAPI endpoints to serve offline analytics models.
+
+Education & Skills:
+- MS in Data Science (2021)
+- Python, PySpark, SQL, Snowflake, FastAPI, Airflow, Docker
