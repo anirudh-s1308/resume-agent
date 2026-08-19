@@ -42,6 +42,23 @@ def client_fixture(db_session: Session):
     app.dependency_overrides.clear()
 
 
+def _split_score_into_rubric(score: int) -> dict:
+    """Distributes `score` across the four weighted rubric buckets
+    (40/30/15/15) so the parts always sum exactly to `score`, satisfying
+    CandidateEvaluation's score-consistency validator for any score 0-100."""
+    weights = [40, 30, 15, 15]
+    raw = [score * w / 100 for w in weights]
+    floors = [int(x) for x in raw]
+    remainder = score - sum(floors)
+    # Give the leftover points to whichever buckets have the largest
+    # fractional remainder first, so the split stays proportional.
+    order = sorted(range(4), key=lambda i: raw[i] - floors[i], reverse=True)
+    for i in range(remainder):
+        floors[order[i]] += 1
+    keys = ["skills_score", "experience_score", "impact_score", "education_score"]
+    return dict(zip(keys, floors))
+
+
 @pytest.fixture
 def mock_candidate_eval_factory():
     """Factory to create valid CandidateEvaluation payloads for testing."""
@@ -50,12 +67,7 @@ def mock_candidate_eval_factory():
             candidate_name=name,
             file_name=file_name,
             overall_score=score,
-            rubric={
-                "skills_score": 35,
-                "experience_score": 26,
-                "impact_score": 14,
-                "education_score": 13,
-            },
+            rubric=_split_score_into_rubric(score),
             recommendation="Strong Match",
             direct_evidence_strengths=["5+ years Python/FastAPI", "Architected Kafka pipelines"],
             critical_gaps=["No direct Kubernetes production cluster administration mentioned"],
