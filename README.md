@@ -135,33 +135,8 @@ to run the test suite**.
   an auth layer, since anyone with access can burn your Gemini quota.
 - **SQLite is single-file and not designed for concurrent writers.** Fine for local/single
   instance use; would need Postgres for multi-instance deployment.
-- **No frontend/UI.** This is an API-only service (Swagger UI at `/docs` is the only
-  built-in way to interact with it without `curl`/Postman).
 - **Non-determinism.** `temperature=0.1` (not `0`), so re-running the same JD/resume pair
   can occasionally shift scores by a point or two.
-
----
-
-## Is this fresher-worthy?
-
-Yes, and slightly above the median "fresher project" bar. What stands out:
-async fan-out with a bounded semaphore, per-item error isolation instead of a batch-wide
-try/except, offloading blocking I/O with `asyncio.to_thread`, structured LLM output via
-Pydantic schemas instead of prompt-and-pray JSON parsing, and a real test suite (15 tests)
-that mocks the LLM client so CI doesn't need a live API key. The gaps (no retries, no score
-validation, no auth) are exactly the kind of thing an interviewer would expect a fresher
-*not* to have handled yet, and they're good, concrete talking points if asked "what would
-you do differently in production."
-
-## Can someone else run this in one shot?
-
-Not quite as shipped — the two blockers were an **empty README** (fixed by this file) and
-the **missing `.env`** (expected, since it's gitignored — see Setup above). With both of
-those addressed, `uv sync && cp .env.example .env` (+ adding a real key) `&& uv run
-uvicorn app.main:app --reload` gets a fresh clone running end to end; this was verified in
-a clean environment while writing this README. The bundled `data/sample_resumes/` and
-`data/job_descriptions/` files exist specifically so a reviewer can test immediately without
-hunting for real resumes.
 
 One piece of repo hygiene worth doing before sharing this further: `screening_history.db`,
 `output/*.csv`, and the various `__pycache__`/`.coverage` files are currently sitting in the
