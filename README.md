@@ -113,20 +113,6 @@ to run the test suite**.
 
 ## Known limitations
 
-- **No retry/backoff on Gemini calls.** A transient 429/500 from the API is currently
-  treated the same as a permanent failure — the candidate is scored 0 and marked
-  "Parse Error" rather than retried. Fine for a demo/portfolio project; a production
-  version should add exponential backoff (e.g. via `tenacity`, which is already a
-  transitive dependency).
-- **No score-consistency check.** The four rubric sub-scores (skills/experience/impact/
-  education) and `overall_score` are all generated independently by the model in one
-  response — there's no post-hoc validation that they actually sum to `overall_score`.
-  In practice Gemini is fairly consistent at temperature 0.1, but this isn't enforced in
-  code.
-- **DOCX table content is dropped.** `parser.py` only reads `doc.paragraphs`, not tables.
-  Resumes that use a table-based/columnar layout (common in some templates) will silently
-  lose that content — no error is raised, the candidate is just evaluated on less
-  information.
 - **Scanned/image-only PDFs return no text** (`pypdf` does no OCR), which is caught and
   surfaces as a graceful "Parse Error," but the candidate is effectively auto-rejected
   with no signal to the user about *why* other than the error string.
