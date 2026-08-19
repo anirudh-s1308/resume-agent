@@ -1,7 +1,39 @@
+import httpx
 from google import genai
-from google.genai import types
+from google.genai import types, errors
+from pydantic import ValidationError
+from tenacity import (
+    retry,
+    retry_if_exception,
+    stop_after_attempt,
+    wait_exponential,
+    before_sleep_log,
+)
+import logging
 from app.config import settings
 from app.models.schema import CandidateEvaluation
+
+logger = logging.getLogger(__name__)
+
+
+def _is_retryable(exc: BaseException) -> bool:
+    """Retry on transient Gemini/network failures and occasional malformed
+    structured output. Do NOT retry on permanent client errors (e.g. bad API
+    key -> 401/403, bad request -> 400) since retrying those just wastes time
+    and quota for an error that will never succeed."""
+    if isinstance(exc, errors.ServerError):
+        # 5xx from Gemini - transient, safe to retry
+        return True
+    if isinstance(exc, errors.ClientError):
+        # Only retry rate limiting (429); other 4xx (401/403/400) are permanent
+        return getattr(exc, "code", None) == 429
+    if isinstance(exc, (httpx.TransportError, httpx.TimeoutException)):
+        return True
+    if isinstance(exc, ValidationError):
+        # Model occasionally returns JSON that doesn't match the schema;
+        # a re-sample is often enough to fix this.
+        return True
+    return False
 
 # --- ADD THIS MISSING CONSTANT BACK ---
 SCREENER_SYSTEM_INSTRUCTION = """
@@ -26,19 +58,14 @@ class ScreeningService:
         # Use GenAI client
         self.client = genai.Client(api_key=settings.gemini_api_key)
 
-    async def evaluate_candidate(self, jd_text: str, resume_text: str, filename: str) -> CandidateEvaluation:
-        # Truncate to prevent context window explosion
-        safe_resume_text = resume_text[:15000] if len(resume_text) > 15000 else resume_text
-        
-        prompt = f"""
-=== JOB DESCRIPTION ===
-{jd_text}
-
-=== CANDIDATE RESUME ({filename}) ===
-{safe_resume_text}
-
-Analyze the candidate and return the structured evaluation.
-"""
+    @retry(
+        retry=retry_if_exception(_is_retryable),
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=1, max=8),
+        before_sleep=before_sleep_log(logger, logging.WARNING),
+        reraise=True,
+    )
+    async def _call_gemini(self, prompt: str) -> CandidateEvaluation:
         # Native async call prevents blocking FastAPI event loop
         response = await self.client.aio.models.generate_content(
             model=settings.gemini_model_id,
@@ -50,7 +77,23 @@ Analyze the candidate and return the structured evaluation.
                 temperature=0.1,
             )
         )
-        
-        evaluation = CandidateEvaluation.model_validate_json(response.text)
+        # Validated here (inside the retried call) so a malformed JSON
+        # response also triggers a retry, not just transport-level errors.
+        return CandidateEvaluation.model_validate_json(response.text)
+
+    async def evaluate_candidate(self, jd_text: str, resume_text: str, filename: str) -> CandidateEvaluation:
+        # Truncate to prevent context window explosion
+        safe_resume_text = resume_text[:15000] if len(resume_text) > 15000 else resume_text
+
+        prompt = f"""
+=== JOB DESCRIPTION ===
+{jd_text}
+
+=== CANDIDATE RESUME ({filename}) ===
+{safe_resume_text}
+
+Analyze the candidate and return the structured evaluation.
+"""
+        evaluation = await self._call_gemini(prompt)
         evaluation.file_name = filename
         return evaluation
