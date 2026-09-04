@@ -123,8 +123,3 @@ to run the test suite**.
   instance use; would need Postgres for multi-instance deployment.
 - **Non-determinism.** `temperature=0.1` (not `0`), so re-running the same JD/resume pair
   can occasionally shift scores by a point or two.
-
-One piece of repo hygiene worth doing before sharing this further: `screening_history.db`,
-`output/*.csv`, and the various `__pycache__`/`.coverage` files are currently sitting in the
-project despite being listed in `.gitignore` — they were likely added before the gitignore
-rules existed. Delete them and they won't come back on future runs.
